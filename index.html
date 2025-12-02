@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>HAMAX DELALOZI MOD</title>
+<style>
+  /* Reset & basics */
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0; 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #121212;
+    color: #eee;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  a {
+    color: #40c4ff;
+    text-decoration: none;
+  }
+  a:hover {
+    text-decoration: underline;
+  }
+  button {
+    cursor: pointer;
+  }
+
+  /* Header */
+  header {
+    background: #1f1f1f;
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.7);
+  }
+  header h1 {
+    margin: 0;
+    font-weight: 700;
+    font-size: 1.5rem;
+  }
+  nav a {
+    margin-left: 1.5rem;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  /* Container */
+  main {
+    flex: 1;
+    max-width: 1100px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+    width: 100%;
+  }
+
+  /* Welcome */
+  #welcome {
+    text-align: center;
+    margin-bottom: 2rem;
+  }
+  #welcome h2 {
+    margin-bottom: 0.25rem;
+    font-weight: 600;
+    font-size: 2rem;
+  }
+  #welcome p {
+    color: #bbb;
+    font-size: 1.1rem;
+  }
+
+  /* Search + categories */
+  #search-bar {
+    width: 100%;
+    padding: 0.6rem 1rem;
+    font-size: 1rem;
+    border-radius: 6px;
+    border: none;
+    background: #2a2a2a;
+    color: #eee;
+    margin-bottom: 1.5rem;
+    box-shadow: inset 0 0 6px rgba(0,0,0,0.8);
+  }
+  #search-bar::placeholder {
+    color: #777;
+  }
+
+  #categories {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+  }
+  #categories button {
+    background: #2a2a2a;
+    border: none;
+    padding: 0.5rem 1.3rem;
+    border-radius: 20px;
+    color: #ccc;
+    font-weight: 600;
+    transition: background-color 0.3s ease;
+    user-select: none;
+  }
+  #categories button.active,
+  #categories button:hover {
+    background: #40c4ff;
+    color: #121212;
+  }
+
+  /* Items grid */
+  #items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap: 1.3rem;
+  }
+  .item-card {
+    background: #1f1f1f;
+    border-radius: 12px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.9);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.25s ease;
+  }
+  .item-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 24px rgba(64,196,255,0.6);
+  }
+  .item-thumb {
+    height: 140px;
+    background-size: cover;
+    background-position: center center;
+  }
+  .item-content {
+    flex: 1;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+  }
+  .item-title {
+    font-weight: 700;
+    font-size: 1.2rem;
+    margin: 0 0 0.5rem 0;
+    flex-shrink: 0;
+  }
+  .item-desc {
+    flex-grow: 1;
+    color: #aaa;
+    font-size: 0.9rem;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  .item-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .btn-download {
+    background: #40c4ff;
+    border: none;
+    color: #121212;
+    padding: 0.5rem 1.2rem;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: background-color 0.25s ease;
+    text-align: center;
+    text-decoration: none;
+  }
+  .btn-download:hover {
+    background: #1ea1ff;
+  }
+  .download-count {
+    font-size: 0.8rem;
+    color: #555;
+  }
+
+  /* Support & social buttons container */
+  #support-section {
+    background: #212121;
+    padding: 1.5rem 2rem;
+    margin: 3rem auto 2rem auto;
+    max-width: 480px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 0 12px rgba(64,196,255,0.6);
+  }
+  #support-section p {
+    margin: 0 0 1rem 0;
+    font-size: 1.1rem;
+  }
+  #support-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1.3rem;
+    flex-wrap: wrap;
+  }
+
+  /* Colorful icon buttons */
+  .icon-button {
+    position: relative;
+    width: 60px;
+    height: 60px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 0 18px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+    text-decoration: none;
+    color: #fff;
+    box-shadow:
+      0 8px 32px rgba(0, 0, 0, 0.15),
+      0 4px 16px rgba(0, 0, 0, 0.07),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+  }
+
+  /* Brand colors */
+  .icon-button.paypal {
+    background: #003087;
+  }
+  .icon-button.paypal:hover {
+    background: #005ea6;
+  }
+
+  .icon-button.telegram {
+    background: #0088cc;
+  }
+  .icon-button.telegram:hover {
+    background: #00aaff;
+  }
+
+  .icon-button.whatsapp {
+    background: #25d366;
+    color: #075e54;
+  }
+  .icon-button.whatsapp:hover {
+    background: #1ebe5d;
+    color: #fff;
+  }
+
+  /* Icon and label */
+  .icon-button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 50%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.3) 0%, transparent 100%);
+    border-radius: 16px 16px 0 0;
+    pointer-events: none;
+  }
+
+  .icon-button i {
+    font-size: 26px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    z-index: 2;
+    position: relative;
+    color: inherit;
+  }
+
+  .icon-button .label {
+    margin-left: 12px;
+    opacity: 0;
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform: translateX(-10px);
+    color: inherit;
+  }
+
+  .icon-button:hover {
+    transform: translateY(-3px) scale(1.05);
+    width: 140px;
+    box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.25),
+      0 8px 24px rgba(0, 0, 0, 0.12);
+  }
+
+  .icon-button:hover i,
+  .icon-button:hover .label {
+    opacity: 1;
+    transform: translateX(0);
+    color: #fff;
+  }
+
+  .icon-button:active {
+    transform: translateY(-1px) scale(0.98);
+  }
+
+  /* Icons from fontawesome */
+  @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css');
+
+  /* Contact & Request forms */
+  form {
+    max-width: 480px;
+    margin: 2rem auto 4rem;
+    background: #1f1f1f;
+    padding: 1.5rem 2rem;
+    border-radius: 10px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.8);
+  }
+  form h2 {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    text-align: center;
+  }
+  form label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+  form input[type="text"],
+  form input[type="email"],
+  form textarea {
+    width: 100%;
+    padding: 0.6rem 0.8rem;
+    margin-bottom: 1.2rem;
+    border: none;
+    border-radius: 6px;
+    background: #2a2a2a;
+    color: #ddd;
+    font-size: 1rem;
+    resize: vertical;
+  }
+  form textarea {
+    min-height: 100px;
+  }
+  form button {
+    background: #40c4ff;
+    border: none;
+    color: #121212;
+    font-weight: 700;
+    padding: 0.7rem 1.5rem;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease;
+  }
+  form button:hover {
+    background: #1ea1ff;
+  }
+
+  /* Message on form submit */
+  #form-msg, #form-msg-request {
+    max-width: 480px;
+    margin: 1rem auto 2rem;
+    color: #40c4ff;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  /* Footer */
+  footer {
+    text-align: center;
+    padding: 1.5rem 0;
+    background: #181818;
+    font-size: 0.9rem;
+    color: #666;
+  }
+
+  /* Navigation links active style */
+  nav a.active {
+    text-decoration: underline;
+    font-weight: 700;
+  }
+
+  /* Responsive nav */
+  @media (max-width: 600px) {
+    header {
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    nav a {
+      margin-left: 0.8rem;
+      font-size: 0.9rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>HAMAX DELALOZI MOD</h1>
+  <nav aria-label="Main navigation">
+    <a href="#home" class="nav-link active" onclick="showSection('home')">Home</a>
+    <a href="#contact" class="nav-link" onclick="showSection('contact')">Contact Us</a>
+    <a href="#request" class="nav-link" onclick="showSection('request')">Request</a>
+  </nav>
+</header>
+
+<main>
+
+  <!-- HOME SECTION -->
+  <section id="home" class="page-section">
+    <div id="welcome">
+      <h2>Welcome to HAMAX DELALOZI MOD</h2>
+      <p>Browse and download games, apps, and software — all in one place.</p>
+    </div>
+
+    <input
+      type="search"
+      id="search-bar"
+      placeholder="Search games, apps, software..."
+      aria-label="Search downloads"
+      oninput="applyFilters()"
+    />
+
+    <div id="categories" role="list" aria-label="Categories">
+      <!-- Buttons inserted by JS -->
+    </div>
+
+    <div id="items-grid" aria-live="polite" aria-relevant="additions">
+      <!-- Cards inserted by JS -->
+    </div>
+
+    <section id="support-section" aria-label="Support this site">
+      <p>If you like this site, please consider supporting us!</p>
+      <div id="support-buttons">
+        <a
+          href="https://paypal.me/hamaxdelalozi"
+          target="_blank"
+          rel="noopener"
+          class="icon-button paypal"
+          aria-label="Support via PayPal"
+          title="Support via PayPal"
+        >
+          <i class="fa-brands fa-paypal"></i>
+          <span class="label">PayPal</span>
+        </a>
+        <a
+          href="https://t.me/hamaxdelalozihacks"
+          target="_blank"
+          rel="noopener"
+          class="icon-button telegram"
+          aria-label="Telegram Support"
+          title="Telegram Support"
+        >
+          <i class="fa-brands fa-telegram"></i>
+          <span class="label">Telegram</span>
+        </a>
+        <a
+          href="https://whatsapp.com/channel/0029VbBrBCm6mYPOPtmu2F0j"
+          target="_blank"
+          rel="noopener"
+          class="icon-button whatsapp"
+          aria-label="WhatsApp Channel"
+          title="WhatsApp Channel"
+        >
+          <i class="fa-brands fa-whatsapp"></i>
+          <span class="label">WhatsApp</span>
+        </a>
+      </div>
+    </section>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" class="page-section" style="display:none">
+    <form id="contact-form" aria-label="Contact form">
+      <h2>Contact Us</h2>
+      <label for="contact-name">Your Name</label>
+      <input id="contact-name" type="text" required />
+
+      <label for="contact-email">Your Email</label>
+      <input id="contact-email" type="email" required />
+
+      <label for="contact-message">Message</label>
+      <textarea id="contact-message" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+    <div id="form-msg"></div>
+  </section>
+
+  <!-- REQUEST SECTION -->
+  <section id="request" class="page-section" style="display:none">
+    <form id="request-form" aria-label="Request form">
+      <h2>Request a Game, App, or Software</h2>
+      <label for="request-name">Your Name</label>
+      <input id="request-name" type="text" required />
+
+      <label for="request-email">Your Email</label>
+      <input id="request-email" type="email" required />
+
+      <label for="request-item">What do you want us to add?</label>
+      <textarea id="request-item" required></textarea>
+
+      <button type="submit">Send Request</button>
+    </form>
+    <div id="form-msg-request"></div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2025 HAMAX DELALOZI MOD. All rights reserved.
+</footer>
+
+<script>
+  // --- Data: your downloadable items ---
+  const items = [
+    {
+      id: "game-1",
+      title: "Epic Adventure",
+      description: "An exciting indie game with immersive gameplay.",
+      category: "games",
+      icon: "https://via.placeholder.com/60?text=G",
+      downloadLink: "https://example.com/download/epic-adventure"
+    },
+    {
+      id: "app-1",
+      title: "NoteTaker",
+      description: "Simple and efficient notes app for all your ideas.",
+      category: "apps",
+      icon: "https://via.placeholder.com/60?text=A",
+      downloadLink: "https://example.com/download/notetaker"
+    },
+    {
+      id: "software-1",
+      title: "PhotoEditor Pro",
+      description: "Powerful photo editing software for professionals.",
+      category: "software",
+      icon: "https://via.placeholder.com/60?text=S",
+      downloadLink: "https://example.com/download/photoeditor-pro"
+    },
+    // Add more items here...
+  ];
+
+  // --- Elements ---
+  const categoriesContainer = document.getElementById('categories');
+  const itemsGrid = document.getElementById('items-grid');
+  const searchBar = document.getElementById('search-bar');
+
+  // --- Setup categories ---
+  const allCategories = ["all", ...Array.from(new Set(items.map(i => i.category)))];
+
+  function createCategoryButtons() {
+    categoriesContainer.innerHTML = '';
+    allCategories.forEach(cat => {
+      const btn = document.createElement('button');
+      btn.textContent = cat.charAt(0).toUpperCase() + cat.slice(1);
+      btn.dataset.category = cat;
+      btn.classList.toggle('active', cat === 'all');
+      btn.addEventListener('click', () => {
+        setActiveCategory(cat);
+      });
+      categoriesContainer.appendChild(btn);
+    });
+  }
+
+  let activeCategory = 'all';
+
+  function setActiveCategory(category) {
+    activeCategory = category;
+    Array.from(categoriesContainer.children).forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.category === category);
+    });
+    renderItems();
+  }
+
+  // --- Render items ---
+  function renderItems() {
+    const searchTerm = searchBar.value.trim().toLowerCase();
+    itemsGrid.innerHTML = '';
+    const filtered = items.filter(item => {
+      const matchesCategory = activeCategory === 'all' || item.category === activeCategory;
+      const matchesSearch = item.title.toLowerCase().includes(searchTerm) || item.description.toLowerCase().includes(searchTerm);
+      return matchesCategory && matchesSearch;
+    });
+
+    if (filtered.length === 0) {
+      itemsGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center; color:#777;">No items found.</p>';
+      return;
+    }
+
+    filtered.forEach(item => {
+      const card = document.createElement('article');
+      card.className = 'item-card';
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', `${item.title}, ${item.description}`);
+
+      // Icon as background image
+      const thumb = document.createElement('div');
+      thumb.className = 'item-thumb';
+      thumb.style.backgroundImage = `url('${item.icon}')`;
+      card.appendChild(thumb);
+
+      // Content container
+      const content = document.createElement('div');
+      content.className = 'item-content';
+
+      // Title
+      const title = document.createElement('h3');
+      title.className = 'item-title';
+      title.textContent = item.title;
+      content.appendChild(title);
+
+      // Description
+      const desc = document.createElement('p');
+      desc.className = 'item-desc';
+      desc.textContent = item.description;
+      content.appendChild(desc);
+
+      // Actions
+      const actions = document.createElement('div');
+      actions.className = 'item-actions';
+
+      // Download button
+      const dlBtn = document.createElement('a');
+      dlBtn.href = item.downloadLink;
+      dlBtn.className = 'btn-download';
+      dlBtn.textContent = 'Download';
+      dlBtn.setAttribute('aria-label', `Download ${item.title}`);
+      dlBtn.setAttribute('target', '_blank');
+      dlBtn.setAttribute('rel', 'noopener noreferrer');
+      actions.appendChild(dlBtn);
+
+      content.appendChild(actions);
+      card.appendChild(content);
+
+      itemsGrid.appendChild(card);
+    });
+  }
+
+  // --- Search & filter ---
+  function applyFilters() {
+    renderItems();
+  }
+
+  // --- Navigation ---
+  function showSection(id) {
+    const sections = document.querySelectorAll('.page-section');
+    sections.forEach(s => s.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+
+    // Update nav active links
+    const links = document.querySelectorAll('nav a.nav-link');
+    links.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+    });
+  }
+
+  // --- Form submit handlers ---
+
+  // Contact form
+  const contactForm = document.getElementById('contact-form');
+  const contactMsg = document.getElementById('form-msg');
+  contactForm.addEventListener('submit', e => {
+    e.preventDefault();
+    // Simple validation already done by required attribute
+    const name = contactForm['contact-name'].value.trim();
+    const email = contactForm['contact-email'].value.trim();
+    const message = contactForm['contact-message'].value.trim();
+
+    if (!name || !email || !message) {
+      contactMsg.textContent = "Please fill out all fields.";
+      return;
+    }
+
+    // Create mailto link
+    const mailto = `mailto:hamaxdelalozi@gmail.com?subject=Contact%20Form%20Message%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(message + "\n\nFrom: " + name + " <" + email + ">")}`;
+    window.location.href = mailto;
+    contactMsg.textContent = "Opening your email client...";
+  });
+
+  // Request form
+  const requestForm = document.getElementById('request-form');
+  const requestMsg = document.getElementById('form-msg-request');
+  requestForm.addEventListener('submit', e => {
+    e.preventDefault();
+
+    const name = requestForm['request-name'].value.trim();
+    const email = requestForm['request-email'].value.trim();
+    const item = requestForm['request-item'].value.trim();
+
+    if (!name || !email || !item) {
+      requestMsg.textContent = "Please fill out all fields.";
+      return;
+    }
+
+    const mailto = `mailto:hamaxdelalozi@gmail.com?subject=New%20Download%20Request%20from%20${encodeURIComponent(name)}&body=${encodeURIComponent(item + "\n\nFrom: " + name + " <" + email + ">")}`;
+    window.location.href = mailto;
+    requestMsg.textContent = "Opening your email client...";
+  });
+
+  // --- Init ---
+  createCategoryButtons();
+  renderItems();
+  showSection('home');
+</script>
+
+</body>
+</html>
